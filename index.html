@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB7HITS — Store &amp; Checkout de Beats</title>
+  <meta
+    name="description"
+    content="Loja virtual e checkout client-side para licenciamento de beats musicais da LAB7HITS (modo Sandbox Mock)."
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">L7</span>
+        <div>
+          <p class="brand-name">LAB7HITS</p>
+          <p class="brand-tagline">Dark Trap &amp; Beats Store</p>
+        </div>
+      </div>
+
+      <span class="env-pill" title="Integração demonstrada em modo Sandbox Mock no navegador">
+        <span class="env-dot" aria-hidden="true"></span>
+        Sandbox Mock · Client-side
+      </span>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Coluna esquerda: Vitrine de Beats -->
+    <section class="panel" aria-labelledby="catalog-heading">
+      <div class="panel-header">
+        <h1 id="catalog-heading" class="panel-title">Escolha seu beat</h1>
+        <p class="panel-subtitle">
+          Selecione uma instrumental e o tipo de licença para finalizar no checkout.
+        </p>
+      </div>
+
+      <div id="beats-list" class="beats-grid" role="radiogroup" aria-label="Catálogo de beats">
+        <!-- Preenchido via JS no Passo 4 -->
+      </div>
+
+      <div class="license-section">
+        <h2 class="section-label">Tipo de licença</h2>
+        <div id="license-options" class="license-grid" role="radiogroup" aria-label="Tipos de licença">
+          <!-- Preenchido via JS no Passo 4 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Coluna direita: Resumo + Checkout + Status -->
+    <section class="panel checkout-panel" aria-labelledby="checkout-heading">
+      <div class="panel-header">
+        <h2 id="checkout-heading" class="panel-title">Checkout</h2>
+        <p class="panel-subtitle">
+          Simulação transparente: nenhuma chave privada ou token server-side é exposto no navegador.
+        </p>
+      </div>
+
+      <!-- Resumo do item selecionado -->
+      <div id="order-summary" class="order-summary" aria-live="polite">
+        <!-- Preenchido via JS no Passo 4 -->
+      </div>
+
+      <!-- Formulário -->
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <div class="field">
+          <label for="buyer-name">Nome completo</label>
+          <input
+            id="buyer-name"
+            name="buyerName"
+            type="text"
+            placeholder="Ex.: Ana Souza"
+            autocomplete="name"
+            required
+          />
+          <p class="field-error" id="error-buyer-name" role="alert"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="buyer-email">E-mail para entrega</label>
+            <input
+              id="buyer-email"
+              name="buyerEmail"
+              type="email"
+              placeholder="voce@exemplo.com"
+              autocomplete="email"
+              required
+            />
+            <p class="field-error" id="error-buyer-email" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="buyer-document">CPF</label>
+            <input
+              id="buyer-document"
+              name="buyerDocument"
+              type="text"
+              inputmode="numeric"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              required
+            />
+            <p class="field-error" id="error-buyer-document" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="payment-method">Forma de pagamento</label>
+            <select id="payment-method" name="paymentMethod">
+              <option value="pix">PIX (Instantâneo)</option>
+              <option value="credit_card">Cartão de crédito</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="simulation-scenario">Cenário de teste (Sandbox)</label>
+            <select id="simulation-scenario" name="scenario">
+              <option value="approved">Aprovado (Sucesso)</option>
+              <option value="initiated">Pagamento iniciado (Aguardando)</option>
+              <option value="canceled">Cancelado / Expirado</option>
+              <option value="failed">Falha no pagamento</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="submit-btn" type="submit" class="btn-primary">
+          Iniciar pagamento
+        </button>
+      </form>
+
+      <!-- Área de retorno visual / estados -->
+      <div id="status-container" class="status-container hidden" aria-live="polite" role="status">
+        <!-- Preenchido via JS no Passo 4 -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>
+      LAB7HITS · Desafio Técnico Front-end Júnior · Fluxo de pagamento em modo
+      <strong>Sandbox Mock</strong> (credenciais do gateway Juntos Se Faz exigem uso server-side).
+    </p>
+  </footer>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
